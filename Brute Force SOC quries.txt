@@ -1,0 +1,12 @@
+
+1.top 10 limit
+source="WinEventLog:*" host="WIN-H682UAR3S28" | top limit=10 EventCode
+
+2.counting by source name
+source="WinEventLog:*" host="WIN-H682UAR3S28" sourcetype="WinEventLog:Security" | stats count by SourceName
+
+3.sorting by 1h time 
+source="WinEventLog:*" host="WIN-H682UAR3S28" sourcetype="WinEventLog:Security" | timechart span=1h count
+
+4. getting name from which acc and workstation we get attack from 
+source="WinEventLog:*" host="WIN-H682UAR3S28" sourcetype="WinEventLog:Security" EventCode="4625" | stats count by Account_Name , Workstation_Name
